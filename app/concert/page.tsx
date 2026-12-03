@@ -36,6 +36,19 @@ const upcoming = [
     pdf: '/files/blog/recital-2027-02.pdf',
   },
   {
+    isoDate: '2027-05-29',
+    hidden: false, // 非表示にするときは true にする
+    date: '2027年5月29日（土）',
+    title: '長谷部りさ・坂上諒・高見真智人 ピアノトリオコンサート',
+    venue: 'Halle Runde（名古屋）',
+    map: 'Halle Runde 名古屋市昭和区桜山町1丁目21番',
+    time: '開演 14:30（開場 14:00）',
+    ticket: '全自由席 4,000円',
+    program: 'ベートーヴェン：ピアノ三重奏曲 第7番 変ロ長調 Op.97「大公」、ラヴェル：ピアノ三重奏曲 イ短調',
+    pianist: 'ヴァイオリン：長谷部りさ、ピアノ：高見真智人',
+    pdf: '',
+  },
+  {
     isoDate: '2027-10-10',
     hidden: false, // 非表示にするときは true にする
     date: '2027年10月10日（日）',
@@ -152,6 +165,41 @@ export default function ConcertPage() {
           }),
         }}
       />
+      {!upcoming.some((c) => c.isoDate === '2027-05-29' && 'hidden' in c && c.hidden) && (
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'Event',
+            name: '長谷部りさ・坂上諒・高見真智人 ピアノトリオコンサート',
+            description: '2027年5月29日（土）、Halle Runde（名古屋市昭和区）にて長谷部りさ（ヴァイオリン）・坂上諒（チェロ）・高見真智人（ピアノ）によるピアノトリオコンサートを開催します。ベートーヴェン：ピアノ三重奏曲「大公」、ラヴェル：ピアノ三重奏曲。',
+            startDate: '2027-05-29T14:30:00+09:00',
+            endDate: '2027-05-29T16:30:00+09:00',
+            eventStatus: 'https://schema.org/EventScheduled',
+            eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+            url: 'https://www.ryosakaue.com/concert',
+            location: {
+              '@type': 'Place',
+              name: 'Halle Runde',
+              address: { '@type': 'PostalAddress', streetAddress: '桜山町1丁目21番', addressLocality: '名古屋市昭和区', addressRegion: '愛知県', postalCode: '466-0044', addressCountry: 'JP' },
+            },
+            offers: {
+              '@type': 'Offer',
+              price: '4000',
+              priceCurrency: 'JPY',
+              availability: 'https://schema.org/InStock',
+              url: 'https://www.ryosakaue.com/contact',
+            },
+            performer: [
+              { '@type': 'Person', name: '長谷部りさ' },
+              { '@type': 'Person', name: '坂上諒' },
+              { '@type': 'Person', name: '高見真智人' },
+            ],
+          }),
+        }}
+      />
+      )}
       {!upcoming.some((c) => c.isoDate === '2027-10-10' && 'hidden' in c && c.hidden) && (
       <script
         type="application/ld+json"
