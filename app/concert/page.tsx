@@ -46,7 +46,7 @@ const upcoming = [
     ticket: '全自由席 4,000円',
     program: 'ベートーヴェン：ピアノ三重奏曲 第7番 変ロ長調 Op.97「大公」、ラヴェル：ピアノ三重奏曲 イ短調',
     pianist: 'ヴァイオリン：長谷部りさ、ピアノ：高見真智人',
-    pdf: '',
+    pdf: '/files/blog/trio-2027-05.pdf',
   },
   {
     isoDate: '2027-10-10',
@@ -178,6 +178,7 @@ export default function ConcertPage() {
             endDate: '2027-05-29T16:30:00+09:00',
             eventStatus: 'https://schema.org/EventScheduled',
             eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+            image: 'https://www.ryosakaue.com/images/blog/名古屋-愛知-ピアノトリオ-HalleRunde-2027-05.jpg',
             url: 'https://www.ryosakaue.com/concert',
             location: {
               '@type': 'Place',
