@@ -59,7 +59,7 @@ const upcoming = [
     ticket: '全自由席 3,000円',
     program: 'シューマン：幻想小曲集、シューベルト：アルペッジョーネ・ソナタ、プロコフィエフ：チェロソナタ ハ長調',
     pianist: 'ピアノ：水野貴文',
-    pdf: '',
+    pdf: '/files/blog/duo-2027-10.pdf',
   },
 ];
 
@@ -214,6 +214,7 @@ export default function ConcertPage() {
             endDate: '2027-10-10T16:30:00+09:00',
             eventStatus: 'https://schema.org/EventScheduled',
             eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+            image: 'https://www.ryosakaue.com/images/blog/名古屋-愛知-デュオリサイタル-HITOMIホール-2027-10.jpg',
             url: 'https://www.ryosakaue.com/concert',
             location: {
               '@type': 'Place',
