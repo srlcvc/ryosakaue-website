@@ -21,7 +21,7 @@ function fail(message: string, status: number) {
 async function guard(_req: NextRequest, eventId: string) {
   const event = findEvent(eventId);
   if (!event) return { res: fail('公演が見つかりません', 404) };
-  if (!storageReady()) return { res: fail('保存先がまだつながっていません（Vercel の Storage）', 503) };
+  if (!storageReady()) return { res: fail('保存先がまだつながっていません（Vercel Blob）', 503) };
   return { event };
 }
 

@@ -1,6 +1,8 @@
 // チケット集計（非公開ページ /ticket/[event] 用）
-// 保存先：Vercel Marketplace の Upstash Redis（環境変数 KV_REST_API_URL / KV_REST_API_TOKEN、
-// または UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN）。
+// 保存先：Vercel Blob（非公開ストア ryosakaue-tickets、環境変数 BLOB_READ_WRITE_TOKEN）。
+// 1件＝1ファイル（tickets/<公演ID>/<行ID>.json）。同時に登録してもぶつからない。
+import { del, get, list, put } from '@vercel/blob';
+
 // 合言葉はなし（2026-12-21 本人）。URLを推測されにくいものにして、リンクを知っている人だけが使う。
 
 export type TicketEvent = {
@@ -46,58 +48,58 @@ export function findEvent(id: string): TicketEvent | undefined {
   return TICKET_EVENTS.find((e) => e.id === id);
 }
 
-function redisConfig() {
-  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (!url || !token) return null;
-  return { url, token };
-}
-
 export function storageReady(): boolean {
-  return redisConfig() !== null;
+  return Boolean(process.env.BLOB_READ_WRITE_TOKEN);
 }
 
-async function redis(command: (string | number)[]): Promise<unknown> {
-  const cfg = redisConfig();
-  if (!cfg) throw new Error('storage-not-configured');
-  const res = await fetch(cfg.url, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${cfg.token}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify(command),
-    cache: 'no-store',
-  });
-  const data = (await res.json()) as { result?: unknown; error?: string };
-  if (!res.ok || data.error) throw new Error(data.error || `redis-${res.status}`);
-  return data.result;
-}
+const SAFE_ID = /^[A-Za-z0-9-]{1,80}$/;
+const dir = (eventId: string) => `tickets/${eventId}/`;
+const path = (eventId: string, id: string) => {
+  if (!SAFE_ID.test(id)) throw new Error('bad-id');
+  return `${dir(eventId)}${id}.json`;
+};
 
-const key = (eventId: string) => `tickets:${eventId}`;
+async function readJson(pathname: string): Promise<TicketEntry | null> {
+  const r = await get(pathname, { access: 'private', useCache: false });
+  if (!r || r.statusCode !== 200) return null;
+  const text = await new Response(r.stream).text();
+  try {
+    return JSON.parse(text) as TicketEntry;
+  } catch {
+    return null;
+  }
+}
 
 export async function listEntries(eventId: string): Promise<TicketEntry[]> {
-  const result = (await redis(['HVALS', key(eventId)])) as string[] | null;
-  return (result || [])
-    .map((s) => {
-      try {
-        return JSON.parse(s) as TicketEntry;
-      } catch {
-        return null;
-      }
-    })
+  const pathnames: string[] = [];
+  let cursor: string | undefined;
+  do {
+    const page = await list({ prefix: dir(eventId), cursor, limit: 1000 });
+    pathnames.push(...page.blobs.map((b) => b.pathname));
+    cursor = page.hasMore ? page.cursor : undefined;
+  } while (cursor);
+  const entries = await Promise.all(pathnames.map((p) => readJson(p)));
+  return entries
     .filter((e): e is TicketEntry => e !== null)
     .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
 }
 
 export async function getEntry(eventId: string, id: string): Promise<TicketEntry | null> {
-  const s = (await redis(['HGET', key(eventId), id])) as string | null;
-  return s ? (JSON.parse(s) as TicketEntry) : null;
+  return readJson(path(eventId, id));
 }
 
 export async function saveEntry(eventId: string, entry: TicketEntry): Promise<void> {
-  await redis(['HSET', key(eventId), entry.id, JSON.stringify(entry)]);
+  await put(path(eventId, entry.id), JSON.stringify(entry), {
+    access: 'private',
+    addRandomSuffix: false,
+    allowOverwrite: true,
+    contentType: 'application/json',
+    cacheControlMaxAge: 60,
+  });
 }
 
 export async function deleteEntry(eventId: string, id: string): Promise<void> {
-  await redis(['HDEL', key(eventId), id]);
+  await del(path(eventId, id));
 }
 
 // 入力のチェック。問題があればエラー文、なければ整えた値を返す
