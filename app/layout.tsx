@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Noto_Sans_JP } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import HideOnTicket from '@/components/HideOnTicket';
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
@@ -69,9 +70,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        <Header />
+        <HideOnTicket>
+          <Header />
+        </HideOnTicket>
         <main>{children}</main>
-        <Footer />
+        <HideOnTicket>
+          <Footer />
+        </HideOnTicket>
       </body>
     </html>
   );
