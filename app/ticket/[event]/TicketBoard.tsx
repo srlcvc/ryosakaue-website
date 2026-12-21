@@ -1,26 +1,11 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import type { TicketEntry, TicketEvent, TicketKind } from '@/lib/tickets';
 
 type Draft = { seller: string; kind: TicketKind; name: string; count: number; paid: boolean; note: string };
 
 const emptyDraft = (seller: string): Draft => ({ seller, kind: '手売り', name: '', count: 1, paid: false, note: '' });
-
-function readLocal(key: string): string {
-  try {
-    return window.localStorage.getItem(key) || '';
-  } catch {
-    return '';
-  }
-}
-function writeLocal(key: string, value: string) {
-  try {
-    window.localStorage.setItem(key, value);
-  } catch {
-    /* 保存できなくても動く */
-  }
-}
 
 export default function TicketBoard({ event, urlKey }: { event: TicketEvent; urlKey: string }) {
   const api = `/api/tickets/${urlKey}`;
@@ -32,7 +17,6 @@ export default function TicketBoard({ event, urlKey }: { event: TicketEvent; url
   const [editingId, setEditingId] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
   const [tab, setTab] = useState<'list' | 'reception'>('list');
-  const [filter, setFilter] = useState<string>('全員');
   const [flash, setFlash] = useState('');
 
   const load = useCallback(async () => {
@@ -50,12 +34,11 @@ export default function TicketBoard({ event, urlKey }: { event: TicketEvent; url
   }, [api]);
 
   useEffect(() => {
-    const last = readLocal(`ticket-seller-${event.id}`);
-    setDraft(emptyDraft(event.sellers.includes(last) ? last : ''));
+    setDraft(emptyDraft(''));
     load();
     const t = setInterval(load, 30000);
     return () => clearInterval(t);
-  }, [event.id, event.sellers, load]);
+  }, [event.id, load]);
 
   const send = async (method: 'POST' | 'PATCH' | 'DELETE', body?: object, query = '') => {
     setBusy(true);
@@ -78,9 +61,7 @@ export default function TicketBoard({ event, urlKey }: { event: TicketEvent; url
   };
 
   const submit = async () => {
-    if (!draft.seller) return setError('売った人を選んでください');
     if (draft.kind === '取り置き' && !draft.name.trim()) return setError('取り置きはお客さんの名前が必要です');
-    writeLocal(`ticket-seller-${event.id}`, draft.seller);
     const ok = editingId ? await send('PATCH', { id: editingId, ...draft }) : await send('POST', draft);
     if (ok) {
       setFlash(editingId ? '直しました' : `登録しました（${draft.kind} ${draft.count}枚）`);
@@ -100,23 +81,7 @@ export default function TicketBoard({ event, urlKey }: { event: TicketEvent; url
   const remaining = event.capacity - total;
   const unpaid = entries.filter((e) => e.kind === '取り置き' && !e.paid).reduce((s, e) => s + e.count, 0);
 
-  const perSeller = useMemo(
-    () =>
-      event.sellers.map((seller) => {
-        const mine = entries.filter((e) => e.seller === seller);
-        const sum = (f: (e: TicketEntry) => boolean) => mine.filter(f).reduce((s, e) => s + e.count, 0);
-        return {
-          seller,
-          hand: sum((e) => e.kind === '手売り'),
-          holdUnpaid: sum((e) => e.kind === '取り置き' && !e.paid),
-          holdPaid: sum((e) => e.kind === '取り置き' && e.paid),
-          total: sum(() => true),
-        };
-      }),
-    [entries, event.sellers],
-  );
-
-  const shown = entries.filter((e) => filter === '全員' || e.seller === filter).slice().reverse();
+  const shown = entries.slice().reverse();
   const holds = entries
     .filter((e) => e.kind === '取り置き')
     .slice()
@@ -136,7 +101,7 @@ export default function TicketBoard({ event, urlKey }: { event: TicketEvent; url
       </p>
 
       {/* 合計 */}
-      <div className="grid grid-cols-3 gap-2 mb-4 text-center">
+      <div className="grid grid-cols-3 gap-2 mb-8 text-center">
         <div className="border border-warm-border bg-white p-3">
           <p className="text-xs text-muted">合計</p>
           <p className="text-2xl font-bold">{total}<span className="text-sm font-normal">枚</span></p>
@@ -150,42 +115,10 @@ export default function TicketBoard({ event, urlKey }: { event: TicketEvent; url
           <p className="text-2xl font-bold">{unpaid}<span className="text-sm font-normal">枚</span></p>
         </div>
       </div>
-      <div className="overflow-x-auto mb-8">
-        <table className="w-full text-sm border border-warm-border bg-white">
-          <thead className="bg-cream">
-            <tr>
-              <th className="text-left p-2">売った人</th>
-              <th className="p-2">手売り</th>
-              <th className="p-2">取り置き 未精算</th>
-              <th className="p-2">取り置き 精算済み</th>
-              <th className="p-2">計</th>
-            </tr>
-          </thead>
-          <tbody>
-            {perSeller.map((p) => (
-              <tr key={p.seller} className="border-t border-warm-border text-center">
-                <td className="text-left p-2 whitespace-nowrap">{p.seller}</td>
-                <td className="p-2">{p.hand}</td>
-                <td className="p-2">{p.holdUnpaid}</td>
-                <td className="p-2">{p.holdPaid}</td>
-                <td className="p-2 font-bold">{p.total}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
 
       {/* 登録フォーム */}
       <div className="border border-warm-border bg-white p-4 mb-8">
         <h2 className="font-bold mb-3">{editingId ? '修正する' : '登録する'}</h2>
-        <p className="text-xs text-muted mb-1">売った人</p>
-        <div className="flex flex-wrap gap-2 mb-4">
-          {event.sellers.map((s) => (
-            <button key={s} type="button" className={chip(draft.seller === s)} onClick={() => setDraft({ ...draft, seller: s })}>
-              {s}
-            </button>
-          ))}
-        </div>
         <p className="text-xs text-muted mb-1">種類</p>
         <div className="flex gap-2 mb-4">
           {(['手売り', '取り置き'] as TicketKind[]).map((k) => (
@@ -257,13 +190,6 @@ export default function TicketBoard({ event, urlKey }: { event: TicketEvent; url
 
       {loaded && tab === 'list' && (
         <>
-          <div className="flex flex-wrap gap-2 mb-3">
-            {['全員', ...event.sellers].map((s) => (
-              <button key={s} type="button" className={`text-xs px-3 py-1 border ${filter === s ? 'border-brown text-brown' : 'border-warm-border text-muted'}`} onClick={() => setFilter(s)}>
-                {s}
-              </button>
-            ))}
-          </div>
           {shown.length === 0 && <p className="text-sm text-muted">まだ登録はありません。</p>}
           <ul className="space-y-2">
             {shown.map((e) => (
@@ -272,7 +198,6 @@ export default function TicketBoard({ event, urlKey }: { event: TicketEvent; url
                   <span className="font-bold">{e.count}枚</span>
                   <span className={e.kind === '取り置き' ? 'text-brown' : 'text-olive'}>{e.kind}</span>
                   {e.name && <span>{e.name}</span>}
-                  <span className="text-muted">売った人：{e.seller}</span>
                 </div>
                 {e.note && <p className="text-xs text-muted mt-1">{e.note}</p>}
                 <div className="flex flex-wrap items-center gap-3 mt-2">
@@ -306,7 +231,7 @@ export default function TicketBoard({ event, urlKey }: { event: TicketEvent; url
               <li key={e.id} className="flex items-center gap-3 p-3">
                 <div className="flex-1">
                   <p className="text-lg">{e.name}</p>
-                  <p className="text-xs text-muted">{e.count}枚・{e.seller}{e.note ? `・${e.note}` : ''}</p>
+                  <p className="text-xs text-muted">{e.count}枚{e.note ? `・${e.note}` : ''}</p>
                 </div>
                 <button type="button" disabled={busy} onClick={() => send('PATCH', { id: e.id, paid: !e.paid })} className={`px-3 py-2 border text-sm whitespace-nowrap ${e.paid ? 'border-olive text-olive' : 'border-brown text-white bg-brown'}`}>
                   {e.paid ? '精算済み' : '未精算'}

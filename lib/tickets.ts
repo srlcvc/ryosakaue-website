@@ -125,7 +125,8 @@ export function cleanInput(
   const name = String(body.name ?? '').trim().slice(0, 60);
   const note = String(body.note ?? '').trim().slice(0, 200);
   const count = Number(body.count);
-  if (!event.sellers.includes(seller)) return { error: '売った人を選んでください' };
+  // 売った人は画面に出さない（2026-12-21 本人）。古いデータとの互換のため空でも受け付ける
+  if (seller && !event.sellers.includes(seller)) return { error: '売った人が正しくありません' };
   if (kind !== '手売り' && kind !== '取り置き') return { error: '種類を選んでください' };
   if (!Number.isInteger(count) || count < 1 || count > 50) return { error: '枚数は1〜50で入れてください' };
   if (kind === '取り置き' && !name) return { error: '取り置きはお客さんの名前が必要です' };
