@@ -4,9 +4,11 @@
 import { del, get, list, put } from '@vercel/blob';
 
 // 合言葉はなし（2026-12-21 本人）。URLを推測されにくいものにして、リンクを知っている人だけが使う。
+// URLは /ticket/<公演ID>-<鍵>。鍵はソースに書かず、Vercel の環境変数（keyEnv）に置く（GitHub が公開リポジトリのため）。
 
 export type TicketEvent = {
   id: string;
+  keyEnv: string;
   title: string;
   date: string;
   capacity: number;
@@ -15,14 +17,16 @@ export type TicketEvent = {
 
 export const TICKET_EVENTS: TicketEvent[] = [
   {
-    id: '2027-05-xljk0zzdgddh',
+    id: '2027-05',
+    keyEnv: 'TICKET_KEY_2027_05',
     title: '長谷部りさ・坂上諒・高見真智人 ピアノトリオコンサート',
     date: '2027年5月29日（土）Halle Runde',
     capacity: 154,
     sellers: ['長谷部りさ', '坂上 諒', '高見真智人'],
   },
   {
-    id: '2027-10-skblmha1qmw3',
+    id: '2027-10',
+    keyEnv: 'TICKET_KEY_2027_10',
     title: '坂上諒・水野貴文 デュオリサイタル',
     date: '2027年10月10日（日）HITOMIホール',
     capacity: 110,
@@ -44,8 +48,17 @@ export type TicketEntry = {
   updatedAt: string;
 };
 
-export function findEvent(id: string): TicketEvent | undefined {
-  return TICKET_EVENTS.find((e) => e.id === id);
+// URLの「公演ID-鍵」から公演を探す。鍵が設定されていない・ちがうときは見つからない扱い
+export function findEventByKey(urlKey: string): TicketEvent | undefined {
+  return TICKET_EVENTS.find((e) => {
+    const secret = process.env[e.keyEnv];
+    if (!secret || secret.length < 8) return false;
+    const expected = `${e.id}-${secret}`;
+    if (urlKey.length !== expected.length) return false;
+    let diff = 0;
+    for (let i = 0; i < expected.length; i++) diff |= expected.charCodeAt(i) ^ urlKey.charCodeAt(i);
+    return diff === 0;
+  });
 }
 
 export function storageReady(): boolean {

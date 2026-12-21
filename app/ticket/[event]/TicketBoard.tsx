@@ -22,8 +22,8 @@ function writeLocal(key: string, value: string) {
   }
 }
 
-export default function TicketBoard({ event }: { event: TicketEvent }) {
-  const api = `/api/tickets/${event.id}`;
+export default function TicketBoard({ event, urlKey }: { event: TicketEvent; urlKey: string }) {
+  const api = `/api/tickets/${urlKey}`;
   const [entries, setEntries] = useState<TicketEntry[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState('');
@@ -154,11 +154,11 @@ export default function TicketBoard({ event }: { event: TicketEvent }) {
         <table className="w-full text-sm border border-warm-border bg-white">
           <thead className="bg-cream">
             <tr>
-              <th className="text-left p-2 text-xs whitespace-nowrap">売った人</th>
-              <th className="p-2 text-xs whitespace-nowrap">手売り</th>
-              <th className="p-2 text-xs">取り置き<br />未精算</th>
-              <th className="p-2 text-xs">取り置き<br />精算済み</th>
-              <th className="p-2 text-xs whitespace-nowrap">計</th>
+              <th className="text-left p-2">売った人</th>
+              <th className="p-2">手売り</th>
+              <th className="p-2">取り置き 未精算</th>
+              <th className="p-2">取り置き 精算済み</th>
+              <th className="p-2">計</th>
             </tr>
           </thead>
           <tbody>
