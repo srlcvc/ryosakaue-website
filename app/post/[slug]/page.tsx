@@ -40,7 +40,7 @@ export default async function PostPage({ params }: Props) {
       <section className="bg-warm-text text-cream py-16 text-center">
         <p className="text-xs text-cream/60 tracking-widest mb-3">{post.category}</p>
         <h1 className="font-serif text-3xl md:text-4xl max-w-2xl mx-auto px-4"><SoftTitle text={post.title} /></h1>
-        <p className="mt-4 text-sm text-cream/70">{formatDate(post.date)}</p>
+        {post.category !== 'コンサート情報' && <p className="mt-4 text-sm text-cream/70">{formatDate(post.date)}</p>}
       </section>
 
       {post.image && (

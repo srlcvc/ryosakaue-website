@@ -129,7 +129,7 @@ export default function HomePage() {
           {recentPosts.map((post) => (
             <article key={post.slug} className="py-6 sm:flex sm:gap-6 sm:items-baseline">
               <div className="flex items-center gap-3 mb-2 sm:mb-0 shrink-0 whitespace-nowrap text-xs">
-                <time className="text-muted">{formatDate(post.date)}</time>
+                {post.category !== 'コンサート情報' && <time className="text-muted">{formatDate(post.date)}</time>}
                 <span className="text-brown border border-brown px-2 py-0.5">{post.category}</span>
               </div>
               <div>
