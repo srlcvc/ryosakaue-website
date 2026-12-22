@@ -103,7 +103,7 @@ export default async function PostPage({ params }: Props) {
 
         {concert && (
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href={`/contact?concert=${concert.isoDate}#reservation`} className="btn-primary">チケットを予約する</Link>
+            <Link href={`/contact/reservation?concert=${concert.isoDate}`} className="btn-primary">チケットを予約する</Link>
             <a href="https://lin.ee/5uD2RP5H" target="_blank" rel="noopener noreferrer" className="btn-outline">LINEで予約する</a>
           </div>
         )}

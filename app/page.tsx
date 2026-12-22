@@ -55,7 +55,7 @@ export default function HomePage() {
               </p>
               <h2 className="font-serif text-xl md:text-3xl leading-snug mb-3"><PhraseTitle text={next.title} /></h2>
               <p className="text-sm text-muted leading-relaxed">{next.venue}<br />{next.time}</p>
-              <Link href={`/contact?concert=${next.isoDate}#reservation`} className="btn-primary mt-6">チケットを予約する</Link>
+              <Link href={`/contact/reservation?concert=${next.isoDate}`} className="btn-primary mt-6">チケットを予約する</Link>
             </div>
           </div>
           {later.length > 0 && (

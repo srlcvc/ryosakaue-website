@@ -51,7 +51,7 @@ export default function ConcertPage() {
                     <dt className="text-muted">料金</dt><dd>{c.ticket}</dd>
                   </dl>
                   <div className="flex flex-wrap gap-3">
-                    <Link href={`/contact?concert=${c.isoDate}#reservation`} className="btn-primary">チケットを予約する</Link>
+                    <Link href={`/contact/reservation?concert=${c.isoDate}`} className="btn-primary">チケットを予約する</Link>
                     <a href="https://lin.ee/5uD2RP5H" target="_blank" rel="noopener noreferrer" className="btn-outline">LINEで予約する</a>
                   </div>
                 </div>
@@ -68,7 +68,7 @@ export default function ConcertPage() {
           チケットのご予約は予約フォームからどうぞ。<br />
           公式LINEからもご予約いただけます。
         </p>
-        <Link href="/contact#reservation" className="btn-primary inline-block mb-6">
+        <Link href="/contact/reservation" className="btn-primary inline-block mb-6">
           チケット予約フォームへ
         </Link>
         <div>
@@ -103,7 +103,7 @@ export default function ConcertPage() {
               price: '3000',
               priceCurrency: 'JPY',
               availability: 'https://schema.org/InStock',
-              url: 'https://www.ryosakaue.com/contact',
+              url: 'https://www.ryosakaue.com/contact/reservation',
             },
             performer: { '@type': 'Person', name: '坂上諒' },
           }),
@@ -134,7 +134,7 @@ export default function ConcertPage() {
               price: '4000',
               priceCurrency: 'JPY',
               availability: 'https://schema.org/InStock',
-              url: 'https://www.ryosakaue.com/contact',
+              url: 'https://www.ryosakaue.com/contact/reservation',
             },
             performer: [
               { '@type': 'Person', name: '長谷部りさ' },
@@ -170,7 +170,7 @@ export default function ConcertPage() {
               price: '3000',
               priceCurrency: 'JPY',
               availability: 'https://schema.org/InStock',
-              url: 'https://www.ryosakaue.com/contact',
+              url: 'https://www.ryosakaue.com/contact/reservation',
             },
             performer: [
               { '@type': 'Person', name: '坂上諒' },
