@@ -2,7 +2,11 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import SoftTitle from '@/components/SoftTitle';
+import { getUpcoming } from '@/lib/concerts';
 import { getAllPosts, getPostBySlug, formatDate } from '@/lib/blog';
+
+export const revalidate = 3600;
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -28,12 +32,14 @@ export default async function PostPage({ params }: Props) {
   const slug = decodeURIComponent((await params).slug);
   const post = getPostBySlug(slug);
   if (!post) notFound();
+  // これからの公演の記事には予約ボタンを出す（終演後は自動で消える）
+  const concert = post.pdf ? getUpcoming().find((c) => c.pdf === post.pdf) : undefined;
 
   return (
     <>
       <section className="bg-warm-text text-cream py-16 text-center">
         <p className="text-xs text-cream/60 tracking-widest mb-3">{post.category}</p>
-        <h1 className="font-serif text-3xl md:text-4xl max-w-2xl mx-auto px-4">{post.title}</h1>
+        <h1 className="font-serif text-3xl md:text-4xl max-w-2xl mx-auto px-4"><SoftTitle text={post.title} /></h1>
         <p className="mt-4 text-sm text-cream/70">{formatDate(post.date)}</p>
       </section>
 
@@ -94,6 +100,13 @@ export default async function PostPage({ params }: Props) {
             return <p key={i} className="mb-4 whitespace-pre-line">{para}</p>;
           })}
         </div>
+
+        {concert && (
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href={`/contact?concert=${concert.isoDate}#reservation`} className="btn-primary">チケットを予約する</Link>
+            <a href="https://lin.ee/5uD2RP5H" target="_blank" rel="noopener noreferrer" className="btn-outline">LINEで予約する</a>
+          </div>
+        )}
 
         <div className="mt-12 pt-8 border-t border-warm-border flex gap-4">
           <Link href="/blog" className="text-sm text-brown border-b border-brown hover:text-brown-dark transition-colors">

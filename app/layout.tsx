@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     siteName: '坂上諒チェロ教室',
     locale: 'ja_JP',
     type: 'website',
-    images: [{ url: '/images/og-default.jpg', width: 1200, height: 630, alt: 'チェリスト 坂上諒' }],
+    images: [{ url: '/images/og-default-2.jpg', width: 1200, height: 630, alt: 'チェリスト 坂上諒' }],
   },
   twitter: { card: 'summary_large_image' },
 };
@@ -64,7 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 addressRegion: '愛知県',
                 addressCountry: 'JP',
               },
-              image: 'https://www.ryosakaue.com/images/og-default.jpg',
+              image: 'https://www.ryosakaue.com/images/og-default-2.jpg',
               url: 'https://www.ryosakaue.com',
               email: 'ryosakauevc@gmail.com',
               sameAs: [

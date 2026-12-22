@@ -67,7 +67,7 @@ export default function LessonPage() {
               チェロは、低い音から高い音まで幅広く出せる楽器です。大人になってから始めても、遅すぎることはありません。
             </p>
             <p>
-              レッスンでは基礎的な構え方・弓の使い方から、スケール練習、曲の演奏まで段階的に学びます。趣味で楽しみたい方も、発表会やアンサンブルに出たい方も、一人ひとりの希望に合わせてレッスンします。
+              レッスンは、構え方と弓の使い方から始めて、音階、曲へと進みます。趣味で楽しみたい方も、発表会やアンサンブルに出たい方も、一人ひとりの希望に合わせてレッスンします。
             </p>
           </div>
         </div>
@@ -128,7 +128,7 @@ export default function LessonPage() {
           </div>
         </div>
         <div className="max-w-2xl mx-auto mt-6 text-xs text-muted space-y-1">
-          <p>※ 未就学児のお子様は30分レッスンのみとなっております。</p>
+          <p>※ 未就学のお子様は30分レッスンだけです。</p>
           <p>※ 楽譜や発表会などの費用は別料金となっております。</p>
           <p>※ キャンセルは前日までにご連絡いただければ無料です。当日のキャンセルは1,000円のキャンセル料がかかります。</p>
         </div>
@@ -151,11 +151,11 @@ export default function LessonPage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-olive/10 py-16 text-center">
+      <section className="bg-olive/10 px-4 py-16 text-center">
         <h2 className="section-title mb-4">まずは体験レッスンへ</h2>
         <p className="text-muted mb-8">体験レッスン（30分・無料）はいつでも受け付けています。お気軽にお問い合わせください。</p>
         <div className="flex flex-wrap gap-4 justify-center">
-          <Link href="/contact" className="btn-primary">お問い合わせ・申込み</Link>
+          <Link href="/contact?type=trial" className="btn-primary">お問い合わせ・申込み</Link>
         </div>
       </section>
 

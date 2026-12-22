@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import SoftTitle from '@/components/SoftTitle';
 import Link from 'next/link';
 import { getAllPosts, formatDate } from '@/lib/blog';
 
@@ -41,7 +42,7 @@ export default function BlogPage() {
                     <time className="text-xs text-muted">{formatDate(post.date)}</time>
                     <span className="text-xs text-brown border border-brown px-2 py-0.5">{post.category}</span>
                   </div>
-                  <h2 className="font-serif text-lg text-warm-text group-hover:text-brown transition-colors mb-2">{post.title}</h2>
+                  <h2 className="font-serif text-lg text-warm-text group-hover:text-brown transition-colors mb-2"><SoftTitle text={post.title} /></h2>
                   <p className="text-xs text-muted leading-relaxed line-clamp-3">{post.content.split('\n')[0]}</p>
                 </div>
               </Link>
@@ -55,7 +56,7 @@ export default function BlogPage() {
             <ul className="border-t border-warm-border divide-y divide-warm-border">
               {articles.map((post) => (
                 <li key={post.slug}>
-                  <Link href={`/post/${encodeURIComponent(post.slug)}`} className="block py-4 text-sm hover:text-brown transition-colors">{post.title}</Link>
+                  <Link href={`/post/${encodeURIComponent(post.slug)}`} className="block py-4 text-sm hover:text-brown transition-colors"><SoftTitle text={post.title} /></Link>
                 </li>
               ))}
             </ul>

@@ -1,5 +1,6 @@
 import PhraseTitle from '@/components/PhraseTitle';
 import Image, { getImageProps } from 'next/image';
+import SoftTitle from '@/components/SoftTitle';
 import Link from 'next/link';
 import { getAllPosts, formatDate } from '@/lib/blog';
 import { getUpcoming, dateParts } from '@/lib/concerts';
@@ -107,7 +108,7 @@ export default function HomePage() {
             </ul>
           </div>
           <div className="flex flex-wrap md:flex-col gap-3">
-            <Link href="/contact" className="btn-primary text-center">体験レッスンに申し込む</Link>
+            <Link href="/contact?type=trial" className="btn-primary text-center">体験レッスンに申し込む</Link>
             <Link href="/lesson" className="border border-cream/60 px-6 py-3 text-sm tracking-wider text-center hover:bg-cream hover:text-warm-text transition-colors">料金とレッスン内容</Link>
           </div>
         </div>
@@ -132,7 +133,7 @@ export default function HomePage() {
                 <span className="text-xs text-brown border border-brown px-2 py-0.5 mr-3">{post.category}</span>
                 <Link href={`/post/${encodeURIComponent(post.slug)}`}
                   className="font-sans text-warm-text hover:text-brown transition-colors">
-                  {post.title}
+                  <SoftTitle text={post.title} />
                 </Link>
               </div>
             </article>
@@ -144,7 +145,7 @@ export default function HomePage() {
       {/* LINE CTA */}
       <section className="bg-olive/10 border-t border-b border-olive/20 py-16">
         <div className="max-w-5xl mx-auto px-4 text-center">
-          <h2 className="section-title mb-4">公式LINEで予約・お問い合わせ</h2>
+          <h2 className="section-title mb-4"><SoftTitle text="公式LINEで予約・お問い合わせ" /></h2>
           <p className="text-muted mb-8">チケット予約のご相談はLINEからお気軽にどうぞ。</p>
           <a href="https://lin.ee/5uD2RP5H" target="_blank" rel="noopener noreferrer">
             <Image

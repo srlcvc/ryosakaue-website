@@ -106,7 +106,7 @@ export default function ProfilePage() {
                 width={w}
                 height={h}
                 sizes="(max-width: 768px) 100vw, 50vw"
-                className="w-full h-auto"
+                className="w-full h-auto md:h-[36rem] md:object-cover md:object-top"
               />
             ))}
           </div>

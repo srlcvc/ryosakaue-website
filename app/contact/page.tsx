@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import SiteForm from '@/components/SiteForm';
+import SubjectInput from '@/components/SubjectInput';
 import ConcertSelect from '@/components/ConcertSelect';
 import { getUpcoming } from '@/lib/concerts';
 
@@ -20,6 +21,7 @@ export default function ContactPage() {
       </section>
 
       <section className="max-w-3xl mx-auto px-4 py-16">
+        <p className="text-sm text-muted mb-10">返信が届かないときは、迷惑メールフォルダもご確認ください。</p>
 
         {/* Contact form */}
         <div className="mb-16">
@@ -43,8 +45,7 @@ export default function ContactPage() {
             </div>
             <div>
               <label htmlFor="c-subject" className="block text-sm font-bold text-warm-text mb-1">件名</label>
-              <input id="c-subject" type="text" name="subject"
-                className="w-full border border-warm-border px-4 py-3 text-base focus:outline-none focus:border-brown bg-white" />
+              <SubjectInput />
             </div>
             <div>
               <label htmlFor="c-message" className="block text-sm font-bold text-warm-text mb-1">
@@ -55,10 +56,6 @@ export default function ContactPage() {
             </div>
             <button type="submit" className="btn-primary w-full text-center">送信する</button>
           </SiteForm>
-          <p className="text-xs text-muted mt-4">
-            返信メールが迷惑フォルダに振り分けられる場合がございます。<br />
-            あらかじめ <span className="text-warm-text">ryosakauevc@gmail.com</span> を受信できる設定の上、送信ください。
-          </p>
         </div>
 
         {/* Concert reservation form */}
@@ -114,10 +111,6 @@ export default function ContactPage() {
           </SiteForm>
           <p className="text-xs text-muted mt-4">
             ご予約確認メールをお送りします。数日以内にご連絡がない場合はお手数ですがご連絡ください。
-          </p>
-          <p className="text-xs text-muted mt-2">
-            返信メールが迷惑フォルダに振り分けられる場合がございます。<br />
-            あらかじめ <span className="text-warm-text">ryosakauevc@gmail.com</span> を受信できる設定の上、フォームをご送信ください。
           </p>
         </div>
 
