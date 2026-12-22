@@ -27,7 +27,7 @@ export default function RentalPage() {
         {/* 楽器レンタル */}
         <div>
           <h2 className="font-serif text-2xl mb-2">月額レンタル</h2>
-          <p className="text-sm text-muted mb-8">チェロを月額でお貸しします。お手元でお使いいただけます。</p>
+          <p className="text-sm text-muted mb-8">月2,000円でチェロを借りられます。ご自宅での練習などにお使いください。</p>
 
           {/* 対応サイズ */}
           <div className="mb-10">
