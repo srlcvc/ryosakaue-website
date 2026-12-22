@@ -16,7 +16,7 @@ module.exports = {
         'warm-border':'#DDD0C4',
       },
       fontFamily: {
-        serif:   ['var(--font-cormorant)', 'Georgia', 'serif'],
+        serif:   ['var(--font-cormorant)', 'var(--font-zen)', 'Hiragino Mincho ProN', 'serif'],
         sans:    ['var(--font-noto)', 'sans-serif'],
       },
     },

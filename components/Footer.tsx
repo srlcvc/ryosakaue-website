@@ -32,6 +32,7 @@ export default function Footer() {
             {[
               ['/', 'ホーム'],
               ['/lesson', 'チェロ教室'],
+              ['/rental', '楽器レンタル'],
               ['/profile', 'プロフィール'],
               ['/concert', 'コンサート'],
               ['/blog', 'ニュース'],

@@ -4,25 +4,28 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getAllPosts, getPostBySlug, formatDate } from '@/lib/blog';
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
 export async function generateStaticParams() {
   return getAllPosts().map((p) => ({ slug: encodeURIComponent(p.slug) }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const slug = decodeURIComponent(params.slug);
+  const slug = decodeURIComponent((await params).slug);
   const post = getPostBySlug(slug);
   if (!post) return {};
   return {
     title: post.title,
     description: post.content.slice(0, 120),
+    ...(post.image
+      ? { openGraph: { title: post.title, siteName: '坂上諒チェロ教室', locale: 'ja_JP', type: 'article' as const, images: [{ url: encodeURI(post.image) }] } }
+      : {}),
     ...('noindex' in post && post.noindex ? { robots: { index: false, follow: true } } : {}),
   };
 }
 
-export default function PostPage({ params }: Props) {
-  const slug = decodeURIComponent(params.slug);
+export default async function PostPage({ params }: Props) {
+  const slug = decodeURIComponent((await params).slug);
   const post = getPostBySlug(slug);
   if (!post) notFound();
 

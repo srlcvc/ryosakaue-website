@@ -1,14 +1,21 @@
 import type { Metadata } from 'next';
-import { Cormorant_Garamond, Noto_Sans_JP } from 'next/font/google';
+import { Cormorant_Garamond, Noto_Sans_JP, Zen_Old_Mincho } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import HideOnTicket from '@/components/HideOnTicket';
+import { Analytics } from '@vercel/analytics/next';
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
   weight: ['400', '600', '700'],
   variable: '--font-cormorant',
+});
+
+const zen = Zen_Old_Mincho({
+  weight: ['400', '700'],
+  variable: '--font-zen',
+  preload: false,
 });
 
 const noto = Noto_Sans_JP({
@@ -18,6 +25,7 @@ const noto = Noto_Sans_JP({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.ryosakaue.com'),
   title: {
     default: '名古屋のチェロ教室 | 坂上諒チェロ教室（星ヶ丘）',
     template: '%s | 坂上諒チェロ教室',
@@ -32,12 +40,14 @@ export const metadata: Metadata = {
     siteName: '坂上諒チェロ教室',
     locale: 'ja_JP',
     type: 'website',
+    images: [{ url: '/images/og-default.jpg', width: 1200, height: 630, alt: 'チェリスト 坂上諒' }],
   },
+  twitter: { card: 'summary_large_image' },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ja" className={`${cormorant.variable} ${noto.variable}`}>
+    <html lang="ja" className={`${cormorant.variable} ${noto.variable} ${zen.variable}`}>
       <head>
         <link rel="icon" href="/images/logo-school.png" type="image/png" />
         <script
@@ -45,7 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               '@context': 'https://schema.org',
-              '@type': 'MusicTeacher',
+              '@type': 'LocalBusiness',
               name: '坂上諒チェロ教室',
               description: '名古屋市星ヶ丘のチェロ教室。初心者から丁寧に指導。',
               address: {
@@ -54,10 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 addressRegion: '愛知県',
                 addressCountry: 'JP',
               },
-              geo: {
-                '@type': 'GeoCoordinates',
-                description: '星ヶ丘駅徒歩2分',
-              },
+              image: 'https://www.ryosakaue.com/images/og-default.jpg',
               url: 'https://www.ryosakaue.com',
               email: 'ryosakauevc@gmail.com',
               sameAs: [
@@ -76,6 +83,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main>{children}</main>
         <HideOnTicket>
           <Footer />
+          <Analytics />
         </HideOnTicket>
       </body>
     </html>

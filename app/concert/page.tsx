@@ -1,73 +1,22 @@
 import type { Metadata } from 'next';
+import PhraseTitle from '@/components/PhraseTitle';
 import Image from 'next/image';
 import Link from 'next/link';
+import { concerts as upcoming, getUpcoming, dateParts } from '@/lib/concerts';
 
-export const revalidate = 86400;
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: '坂上諒 コンサート・演奏会情報',
   description: 'チェリスト坂上諒のコンサート・演奏会情報。名古屋・愛知県を中心にチェロリサイタル・室内楽を開催。チケット予約はLINEまたはフォームから。',
 };
 
-const upcoming = [
-  {
-    isoDate: '2026-10-11',
-    hidden: true, // 終演したので非表示（情報は残す）
-    date: '2026年10月11日（日）',
-    title: '坂上諒 チェロリサイタル',
-    venue: 'HITOMIホール（名古屋）',
-    map: 'HITOMIホール 名古屋市中区葵三丁目21番19号 メニコンANNEX 5F',
-    time: '開演 14:15（開場 13:45）',
-    ticket: '全自由席 3,000円',
-    program: 'バッハ：無伴奏チェロ組曲、他',
-    pianist: 'ピアノ：佐々木杏子',
-    pdf: '/files/blog/recital-2026-10.pdf',
-  },
-  {
-    isoDate: '2027-02-13',
-    date: '2027年2月13日（土）',
-    title: '坂上諒 チェロリサイタル',
-    venue: 'スタジオ・フィオリーレ（名古屋）',
-    map: 'スタジオ・フィオリーレ 名古屋市中村区鳥居西通1-51 アンジュパティオ中村公園801号',
-    time: '開演 14:15（開場 13:45）',
-    ticket: '全自由席 3,000円',
-    program: 'ブルッフ：コル・ニドライ、ヴィラ＝ロボス：黒鳥の歌、ピアソラ：ル・グラン・タンゴ、ベートーヴェン：魔笛の主題による7つの変奏曲、ベートーヴェン：チェロソナタ第3番 イ長調、他',
-    pianist: 'ピアノ：佐々木杏子',
-    pdf: '/files/blog/recital-2027-02.pdf',
-  },
-  {
-    isoDate: '2027-05-29',
-    hidden: false, // 非表示にするときは true にする
-    date: '2027年5月29日（土）',
-    title: '長谷部りさ・坂上諒・高見真智人 ピアノトリオコンサート',
-    venue: 'Halle Runde（名古屋）',
-    map: 'Halle Runde 名古屋市昭和区桜山町1丁目21番',
-    time: '開演 14:30（開場 14:00）',
-    ticket: '全自由席 4,000円',
-    program: 'ベートーヴェン：ピアノ三重奏曲 第7番 変ロ長調 Op.97「大公」、ラヴェル：ピアノ三重奏曲 イ短調',
-    pianist: 'ヴァイオリン：長谷部りさ、ピアノ：高見真智人',
-    pdf: '/files/blog/trio-2027-05.pdf',
-  },
-  {
-    isoDate: '2027-10-10',
-    hidden: false, // 非表示にするときは true にする
-    date: '2027年10月10日（日）',
-    title: '坂上諒・水野貴文 デュオリサイタル',
-    venue: 'HITOMIホール（名古屋）',
-    map: 'HITOMIホール 名古屋市中区葵三丁目21番19号 メニコンANNEX 5F',
-    time: '開演 14:00（開場 13:30）',
-    ticket: '全自由席 3,000円',
-    program: 'シューマン：幻想小曲集、シューベルト：アルペッジョーネ・ソナタ、プロコフィエフ：チェロソナタ ハ長調',
-    pianist: 'ピアノ：水野貴文',
-    pdf: '/files/blog/duo-2027-10.pdf',
-  },
-];
 
 export default function ConcertPage() {
   return (
     <>
-      <section className="bg-warm-text text-cream py-20 text-center">
-        <p className="section-sub text-cream/60">Concert</p>
+      <section className="bg-warm-text text-cream py-12 md:py-14 text-center">
+        <p className="section-sub text-cream/70">Concert</p>
         <h1 className="font-serif text-4xl md:text-5xl tracking-wide">コンサート情報</h1>
       </section>
 
@@ -75,46 +24,41 @@ export default function ConcertPage() {
       <section className="max-w-5xl mx-auto px-4 py-16">
         <p className="section-sub">Upcoming</p>
         <h2 className="section-title mb-12">今後のコンサート</h2>
-        {upcoming.filter((c) => !('hidden' in c && c.hidden)).map((c) => {
-          const isPast = new Date(c.isoDate) < new Date();
-          return (
-            <div key={c.isoDate} className="border border-warm-border p-8 mb-8">
-              <p className="text-sm text-brown font-bold mb-2">{c.date}</p>
-              <h3 className="font-serif text-2xl mb-4">{c.title}</h3>
-              <dl className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-muted mb-6">
-                <div><dt className="inline font-bold text-warm-text">会場：</dt><dd className="inline">{c.map ? (
-                  <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.map)}`} target="_blank" rel="noopener noreferrer" className="text-brown border-b border-brown hover:text-brown-dark transition-colors">
-                    {c.venue}
-                  </a>
-                ) : c.venue}</dd></div>
-                <div><dt className="inline font-bold text-warm-text">開演：</dt><dd className="inline">{c.time}</dd></div>
-                <div><dt className="inline font-bold text-warm-text">料金：</dt><dd className="inline">{c.ticket}</dd></div>
-                <div><dt className="inline font-bold text-warm-text">プログラム：</dt><dd className="inline">{c.program}</dd></div>
-                {c.pianist && <div><dt className="inline font-bold text-warm-text">共演：</dt><dd className="inline">{c.pianist}</dd></div>}
-              </dl>
-              {c.pdf && (
-                <div className="mb-4">
-                  <a href={c.pdf} target="_blank" rel="noopener noreferrer" className="text-sm text-brown border-b border-brown hover:text-brown-dark transition-colors">
-                    チラシをPDFで見る →
-                  </a>
-                </div>
-              )}
-              {!isPast && (
+        <div className="divide-y divide-warm-border border-y border-warm-border">
+          {getUpcoming().map((c) => {
+            const { y, md, w } = dateParts(c.isoDate);
+            return (
+              <article key={c.isoDate} className="py-12 grid sm:grid-cols-[220px_1fr] md:grid-cols-[280px_1fr] gap-8 md:gap-14">
+                <a href={c.pdf} target="_blank" rel="noopener noreferrer" className="block max-w-[260px] sm:max-w-none">
+                  <Image src={c.image} alt={`${c.title} チラシ`} width={596} height={842} sizes="280px" className="w-full h-auto shadow-md" />
+                </a>
                 <div>
-                  <Link href="/contact#reservation" className="btn-primary inline-block mb-4">
-                    チケット予約フォームへ
-                  </Link>
-                  <p className="text-sm text-muted">
-                    公式LINEからもご予約いただけます。&nbsp;
-                    <a href="https://lin.ee/5uD2RP5H" target="_blank" rel="noopener noreferrer" className="text-brown border-b border-brown hover:text-brown-dark transition-colors">
-                      LINEで予約する →
-                    </a>
+                  <p className="font-serif text-brown flex items-baseline gap-3 mb-3">
+                    <span className="text-lg">{y}</span>
+                    <span className="text-5xl md:text-6xl leading-none">{md}</span>
+                    <span className="text-base tracking-widest">{w}</span>
                   </p>
+                  <h3 className="font-serif text-2xl leading-snug mb-6"><PhraseTitle text={c.title} /></h3>
+                  <dl className="text-sm leading-relaxed grid grid-cols-[5.5rem_1fr] gap-y-2 mb-8">
+                    <dt className="text-muted">時間</dt><dd>{c.time}</dd>
+                    <dt className="text-muted">会場</dt>
+                    <dd>
+                      <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.map)}`} target="_blank" rel="noopener noreferrer" className="text-brown underline underline-offset-4">{c.venue}</a>
+                    </dd>
+                    <dt className="text-muted">共演</dt><dd>{c.pianist}</dd>
+                    <dt className="text-muted">プログラム</dt>
+                    <dd>{c.program.split('、').map((p) => <span key={p} className="block">{p}</span>)}</dd>
+                    <dt className="text-muted">料金</dt><dd>{c.ticket}</dd>
+                  </dl>
+                  <div className="flex flex-wrap gap-3">
+                    <Link href={`/contact?concert=${c.isoDate}#reservation`} className="btn-primary">チケットを予約する</Link>
+                    <a href="https://lin.ee/5uD2RP5H" target="_blank" rel="noopener noreferrer" className="btn-outline">LINEで予約する</a>
+                  </div>
                 </div>
-              )}
-            </div>
-          );
-        })}
+              </article>
+            );
+          })}
+        </div>
       </section>
 
       {/* Reservation CTA */}

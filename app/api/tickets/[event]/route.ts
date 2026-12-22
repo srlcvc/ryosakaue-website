@@ -25,8 +25,8 @@ async function guard(_req: NextRequest, urlKey: string) {
   return { event };
 }
 
-export async function GET(req: NextRequest, { params }: { params: { event: string } }) {
-  const g = await guard(req, params.event);
+export async function GET(req: NextRequest, { params }: { params: Promise<{ event: string }> }) {
+  const g = await guard(req, (await params).event);
   if (g.res) return g.res;
   try {
     return NextResponse.json({ entries: await listEntries(g.event!.id) }, { headers });
@@ -35,8 +35,8 @@ export async function GET(req: NextRequest, { params }: { params: { event: strin
   }
 }
 
-export async function POST(req: NextRequest, { params }: { params: { event: string } }) {
-  const g = await guard(req, params.event);
+export async function POST(req: NextRequest, { params }: { params: Promise<{ event: string }> }) {
+  const g = await guard(req, (await params).event);
   if (g.res) return g.res;
   const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
   const c = cleanInput(g.event!, body);
@@ -51,8 +51,8 @@ export async function POST(req: NextRequest, { params }: { params: { event: stri
   }
 }
 
-export async function PATCH(req: NextRequest, { params }: { params: { event: string } }) {
-  const g = await guard(req, params.event);
+export async function PATCH(req: NextRequest, { params }: { params: Promise<{ event: string }> }) {
+  const g = await guard(req, (await params).event);
   if (g.res) return g.res;
   const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
   const id = String(body.id ?? '');
@@ -69,8 +69,8 @@ export async function PATCH(req: NextRequest, { params }: { params: { event: str
   }
 }
 
-export async function DELETE(req: NextRequest, { params }: { params: { event: string } }) {
-  const g = await guard(req, params.event);
+export async function DELETE(req: NextRequest, { params }: { params: Promise<{ event: string }> }) {
+  const g = await guard(req, (await params).event);
   if (g.res) return g.res;
   const id = req.nextUrl.searchParams.get('id') || '';
   try {

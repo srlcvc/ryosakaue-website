@@ -3,14 +3,14 @@ import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: '楽器レンタル',
-  description: '坂上チェロ教室では自宅練習用チェロのレンタルを行っています。分数チェロ各種あり。月額2,000円・預かり金30,000円。',
+  description: '坂上チェロ教室ではチェロのレンタルを行っています。分数チェロ各種あり。月額2,000円・預かり金30,000円。',
 };
 
 export default function RentalPage() {
   return (
     <>
-      <section className="bg-warm-text text-cream py-20 text-center">
-        <p className="section-sub text-cream/60">Instrument Rental</p>
+      <section className="bg-warm-text text-cream py-12 md:py-14 text-center">
+        <p className="section-sub text-cream/70">Instrument Rental</p>
         <h1 className="font-serif text-4xl md:text-5xl tracking-wide">楽器レンタル</h1>
       </section>
 
@@ -24,10 +24,10 @@ export default function RentalPage() {
           </p>
         </div>
 
-        {/* 自宅練習用レンタル */}
+        {/* 楽器レンタル */}
         <div>
-          <h2 className="font-serif text-2xl mb-2">自宅練習用レンタル</h2>
-          <p className="text-sm text-muted mb-8">自宅での練習を希望される方に、チェロをお貸しします。</p>
+          <h2 className="font-serif text-2xl mb-2">月額レンタル</h2>
+          <p className="text-sm text-muted mb-8">チェロを月額でお貸しします。お手元でお使いいただけます。</p>
 
           {/* 対応サイズ */}
           <div className="mb-10">

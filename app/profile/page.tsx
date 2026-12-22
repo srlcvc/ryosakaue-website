@@ -40,8 +40,8 @@ export default function ProfilePage() {
           }),
         }}
       />
-      <section className="bg-warm-text text-cream py-20 text-center">
-        <p className="section-sub text-cream/60">Profile</p>
+      <section className="bg-warm-text text-cream py-12 md:py-14 text-center">
+        <p className="section-sub text-cream/70">Profile</p>
         <h1 className="font-serif text-4xl md:text-5xl tracking-wide">プロフィール</h1>
       </section>
 
@@ -96,14 +96,16 @@ export default function ProfilePage() {
         <div className="max-w-5xl mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-6">
             {[
-              { n: 1, alt: 'チェリスト坂上諒 演奏 名古屋' },
-              { n: 3, alt: '坂上諒 チェロ演奏 愛知県' },
-            ].map(({ n, alt }) => (
-              /* eslint-disable-next-line @next/next/no-img-element */
-              <img
+              { n: 1, alt: 'チェリスト坂上諒 演奏 名古屋', w: 1920, h: 1369 },
+              { n: 3, alt: '坂上諒 チェロ演奏 愛知県', w: 1750, h: 2453 },
+            ].map(({ n, alt, w, h }) => (
+              <Image
                 key={n}
                 src={`/images/sakaue-ryo-cellist-nagoya-${n}.jpg`}
                 alt={alt}
+                width={w}
+                height={h}
+                sizes="(max-width: 768px) 100vw, 50vw"
                 className="w-full h-auto"
               />
             ))}

@@ -9,40 +9,35 @@ export const metadata: Metadata = {
 };
 
 export default function BlogPage() {
-  const posts = getAllPosts();
-  const categories = [...new Set(posts.map((p) => p.category))];
+  const all = getAllPosts();
+  const posts = all.filter((p) => p.image);
+  const articles = all.filter((p) => !p.image);
 
   return (
     <>
-      <section className="bg-warm-text text-cream py-20 text-center">
-        <p className="section-sub text-cream/60">News</p>
+      <section className="bg-warm-text text-cream py-12 md:py-14 text-center">
+        <p className="section-sub text-cream/70">News</p>
         <h1 className="font-serif text-4xl md:text-5xl tracking-wide">ニュース</h1>
       </section>
 
       <section className="max-w-5xl mx-auto px-4 py-16">
-        <div className="flex flex-wrap gap-2 mb-12">
-          <span className="text-xs text-muted">カテゴリ：</span>
-          {categories.map((cat) => (
-            <span key={cat} className="text-xs border border-warm-border px-3 py-1 text-muted">{cat}</span>
-          ))}
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-10 md:gap-8">
           {posts.map((post) => (
-            <article key={post.slug} className="group border border-warm-border hover:shadow-md transition-shadow">
+            <article key={post.slug} className="group">
               <Link href={`/post/${encodeURIComponent(post.slug)}`}>
                 {post.image && (
-                  <div className="relative h-52 overflow-hidden">
+                  <div className="relative aspect-[596/842] overflow-hidden bg-white">
                     <Image
                       src={post.image}
                       alt={post.title}
                       fill
+                      sizes="(max-width: 1024px) 50vw, 320px"
                       className="object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                   </div>
                 )}
-                <div className="p-5">
-                  <div className="flex items-center gap-3 mb-2">
+                <div className="pt-4">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-2">
                     <time className="text-xs text-muted">{formatDate(post.date)}</time>
                     <span className="text-xs text-brown border border-brown px-2 py-0.5">{post.category}</span>
                   </div>
@@ -53,6 +48,19 @@ export default function BlogPage() {
             </article>
           ))}
         </div>
+
+        {articles.length > 0 && (
+          <div className="mt-20">
+            <h2 className="section-title mb-6">チェロの練習と道具</h2>
+            <ul className="border-t border-warm-border divide-y divide-warm-border">
+              {articles.map((post) => (
+                <li key={post.slug}>
+                  <Link href={`/post/${encodeURIComponent(post.slug)}`} className="block py-4 text-sm hover:text-brown transition-colors">{post.title}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
     </>
   );

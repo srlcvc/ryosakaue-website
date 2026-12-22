@@ -69,11 +69,28 @@ export default function LessonPage() {
             <p>
               レッスンでは基礎的な構え方・弓の使い方から、スケール練習、曲の演奏まで段階的に学びます。趣味で楽しみたい方も、将来アンサンブルや発表会に出たい方も、それぞれの目標に合わせてカリキュラムを組みます。
             </p>
-            <p>
-              お持ちの楽器をお持ちください。楽器をお持ちでない方は<Link href="/rental" className="text-brown underline underline-offset-2">楽器レンタル</Link>もご利用いただけます。
-            </p>
           </div>
         </div>
+      </section>
+
+      {/* Instrument */}
+      <section className="max-w-3xl mx-auto px-4 pt-16">
+        <h2 className="section-title text-center mb-8">楽器がなくても始められます</h2>
+        <div className="grid sm:grid-cols-2 border-y border-warm-border divide-y sm:divide-y-0 sm:divide-x divide-warm-border">
+          <div className="py-6 sm:pr-8">
+            <p className="text-sm text-muted">レッスンのとき（教室の楽器）</p>
+            <p className="font-serif text-2xl text-brown my-2">無料</p>
+            <p className="text-sm leading-relaxed">レッスン中は、教室のチェロを無料でお使いいただけます。</p>
+          </div>
+          <div className="py-6 sm:pl-8">
+            <p className="text-sm text-muted">楽器レンタル</p>
+            <p className="font-serif text-2xl text-brown my-2">月額 2,000円</p>
+            <p className="text-sm leading-relaxed">チェロを借りて、お手元でお使いいただけます。お子様用の小さいサイズ（1/8〜）もあります。初回のみ預かり金30,000円が必要です。返却時は、弦の張り替え代（預かり金から差し引き）と弓の毛替え代をご負担いただきます。</p>
+          </div>
+        </div>
+        <p className="text-sm mt-5 text-center">
+          <Link href="/rental" className="text-brown underline underline-offset-4">楽器レンタルの詳しい内容</Link>
+        </p>
       </section>
 
       {/* Fees */}
@@ -117,6 +134,12 @@ export default function LessonPage() {
         </div>
       </section>
 
+      {/* Days */}
+      <section className="max-w-3xl mx-auto px-4 pb-16 text-center">
+        <h2 className="section-title mb-6">レッスンの曜日</h2>
+        <p className="font-serif text-2xl text-brown">月・火・水・土・日</p>
+      </section>
+
       {/* Access */}
       <section className="bg-white py-16">
         <div className="max-w-3xl mx-auto px-4 text-center">
@@ -142,7 +165,8 @@ export default function LessonPage() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             '@context': 'https://schema.org',
-            '@type': 'MusicLesson',
+            '@type': 'Service',
+            serviceType: 'チェロ個人レッスン',
             name: '坂上諒チェロ教室',
             description: '名古屋市・星ヶ丘駅徒歩2分のチェロ個人レッスン',
             provider: {
@@ -150,7 +174,7 @@ export default function LessonPage() {
               name: '坂上諒',
               jobTitle: 'チェリスト',
             },
-            location: {
+            areaServed: {
               '@type': 'Place',
               name: '星ヶ丘（名古屋市千種区）',
               address: {

@@ -127,8 +127,8 @@ export default function MusicPage() {
         }}
       />
 
-      <section className="bg-warm-text text-cream py-20 text-center">
-        <p className="section-sub text-cream/60">Music</p>
+      <section className="bg-warm-text text-cream py-12 md:py-14 text-center">
+        <p className="section-sub text-cream/70">Music</p>
         <h1 className="font-serif text-4xl md:text-5xl tracking-wide">Music</h1>
         <p className="mt-4 text-cream/80">演奏動画・YouTube</p>
       </section>

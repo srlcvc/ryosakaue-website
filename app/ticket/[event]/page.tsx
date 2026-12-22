@@ -10,8 +10,9 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false, nocache: true },
 };
 
-export default function TicketPage({ params }: { params: { event: string } }) {
-  const event = findEventByKey(params.event);
+export default async function TicketPage({ params }: { params: Promise<{ event: string }> }) {
+  const { event: urlKey } = await params;
+  const event = findEventByKey(urlKey);
   if (!event) notFound();
-  return <TicketBoard event={{ ...event, keyEnv: '' }} urlKey={params.event} />;
+  return <TicketBoard event={{ ...event, keyEnv: '' }} urlKey={urlKey} />;
 }
