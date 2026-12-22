@@ -85,7 +85,7 @@ export default function LessonPage() {
           <div className="py-6 sm:pl-8">
             <p className="text-sm text-muted">楽器レンタル</p>
             <p className="font-serif text-2xl text-brown my-2">月額 2,000円</p>
-            <p className="text-sm leading-relaxed">チェロを借りて、お手元でお使いいただけます。お子様用の小さいサイズ（1/8〜）もあります。初回のみ預かり金30,000円が必要です。返却時は、弦の張り替え代（預かり金から差し引き）と弓の毛替え代をご負担いただきます。</p>
+            <p className="text-sm leading-relaxed">チェロを借りて、お手元でお使いいただけます。お子様用の小さいサイズ（1/10〜）もあります。初回のみ預かり金30,000円が必要です。返却時は、弦の張り替え代（預かり金から差し引き）と弓の毛替え代をご負担いただきます。</p>
           </div>
         </div>
         <p className="text-sm mt-5 text-center">

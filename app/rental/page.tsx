@@ -33,7 +33,7 @@ export default function RentalPage() {
           <div className="mb-10">
             <h3 className="font-sans font-bold text-brown mb-4">対応サイズ</h3>
             <div className="space-y-2">
-              {['1/8', '1/4', '1/2', '3/4', '4/4'].map((size) => (
+              {['1/10', '1/8', '1/4', '1/2', '3/4', '4/4'].map((size) => (
                 <div key={size} className="border-b border-warm-border py-3">
                   <span className="font-bold text-warm-text">{size}</span>
                 </div>
