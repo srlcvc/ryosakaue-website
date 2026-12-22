@@ -8,8 +8,8 @@ export const revalidate = 3600;
 
 
 export default function HomePage() {
-  const { props: tall } = getImageProps({ src: '/images/sakaue-ryo-cellist-nagoya-4.jpg', alt: '', width: 1750, height: 2453, sizes: '100vw', priority: true });
-  const { props: wide } = getImageProps({ src: '/images/hero-wide.jpg', alt: '', width: 2860, height: 1300, sizes: '100vw', priority: true });
+  const { props: tall } = getImageProps({ src: '/images/hero-tall.jpg', alt: '', width: 1386, height: 1650, sizes: '100vw', priority: true });
+  const { props: wide } = getImageProps({ src: '/images/hero-wide-2.jpg', alt: '', width: 3080, height: 1400, sizes: '100vw', priority: true });
   const recentPosts = getAllPosts().slice(0, 3);
   const [next, ...later] = getUpcoming();
 
@@ -20,7 +20,7 @@ export default function HomePage() {
         {/* スマホ・タブレット：縦長の写真を画面いっぱいに。PC：同じ写真の背景だけ左右に広げた横長版 */}
         <picture>
           <source media="(min-width: 1024px)" srcSet={wide.srcSet} sizes="100vw" />
-          <img {...tall} alt="坂上諒 チェリスト 名古屋" className="absolute inset-0 w-full h-full object-cover object-[58%_top] lg:object-[25%_25%]" />
+          <img {...tall} alt="坂上諒 チェリスト 名古屋" className="absolute inset-0 w-full h-full object-cover object-top lg:object-[20%_20%]" />
         </picture>
         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent lg:bg-gradient-to-l lg:from-black/30 lg:via-black/10 lg:to-transparent" />
         <div className="relative z-10 max-w-5xl mx-auto px-6 pb-16 lg:pb-0 w-full flex lg:justify-end text-cream">
