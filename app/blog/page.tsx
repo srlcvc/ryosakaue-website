@@ -40,7 +40,7 @@ export default function BlogPage() {
                 <div className="pt-4">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-2">
                     <time className="text-xs text-muted">{formatDate(post.date)}</time>
-                    <span className="text-xs text-brown border border-brown px-2 py-0.5">{post.category}</span>
+                    <span className="whitespace-nowrap text-xs text-brown border border-brown px-2 py-0.5">{post.category}</span>
                   </div>
                   <h2 className="font-serif text-lg text-warm-text group-hover:text-brown transition-colors mb-2"><SoftTitle text={post.title} /></h2>
                   <p className="text-xs text-muted leading-relaxed line-clamp-3">{post.content.split('\n')[0]}</p>

@@ -127,10 +127,12 @@ export default function HomePage() {
         <h2 className="section-title mb-12">最新情報</h2>
         <div className="divide-y divide-warm-border">
           {recentPosts.map((post) => (
-            <article key={post.slug} className="py-6 flex gap-6 items-start">
-              <div className="text-xs text-muted whitespace-nowrap pt-1">{formatDate(post.date)}</div>
+            <article key={post.slug} className="py-6 sm:flex sm:gap-6 sm:items-baseline">
+              <div className="flex items-center gap-3 mb-2 sm:mb-0 shrink-0 whitespace-nowrap text-xs">
+                <time className="text-muted">{formatDate(post.date)}</time>
+                <span className="text-brown border border-brown px-2 py-0.5">{post.category}</span>
+              </div>
               <div>
-                <span className="text-xs text-brown border border-brown px-2 py-0.5 mr-3">{post.category}</span>
                 <Link href={`/post/${encodeURIComponent(post.slug)}`}
                   className="font-sans text-warm-text hover:text-brown transition-colors">
                   <SoftTitle text={post.title} />
