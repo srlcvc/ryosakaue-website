@@ -114,7 +114,7 @@ export default function LessonPage() {
           </div>
           <div>
             <h3 className="font-sans font-bold text-brown mb-1 text-center">中・上級者コース</h3>
-            <p className="text-xs text-muted text-center mb-4">&nbsp;</p>
+            <p className="text-xs text-muted text-center mb-4">鈴木鎮一チェロ指導曲集4巻程度から</p>
             <table className="w-full text-sm">
               <tbody className="divide-y divide-warm-border">
                 {advancedFees.map((item) => (

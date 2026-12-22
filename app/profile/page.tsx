@@ -2,10 +2,10 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 
 export const metadata: Metadata = {
-  title: '坂上諒 | チェリスト・プロフィール',
+  title: 'プロフィール',
   description: '坂上諒（チェリスト）のプロフィール。東京藝術大学別科卒業後、イタリア留学。ベーテン音楽コンクール第1位など入賞多数。名古屋・愛知県を拠点にソロ・室内楽・オーケストラで活動。',
   openGraph: {
-    title: '坂上諒 | チェリスト・プロフィール',
+    title: 'プロフィール',
     description: '坂上諒（チェリスト）のプロフィール。東京藝術大学別科卒業後、イタリア留学。名古屋を拠点に活動。',
     images: [
       {

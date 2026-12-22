@@ -32,11 +32,9 @@ export default function RentalPage() {
           {/* 対応サイズ */}
           <div className="mb-10">
             <h3 className="font-sans font-bold text-brown mb-4">対応サイズ</h3>
-            <div className="space-y-2">
+            <div className="flex flex-wrap gap-2">
               {['1/10', '1/8', '1/4', '1/2', '3/4', '4/4'].map((size) => (
-                <div key={size} className="border-b border-warm-border py-3">
-                  <span className="font-bold text-warm-text">{size}</span>
-                </div>
+                <span key={size} className="border border-warm-border bg-white px-2.5 sm:px-4 py-2 font-bold text-warm-text">{size}</span>
               ))}
             </div>
             <p className="text-xs text-muted mt-3">※ 台数に限りがあります。在庫状況はお問い合わせください。</p>

@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: '坂上諒 演奏動画 | チェリスト・チェロ',
+  title: '演奏動画',
   description: 'チェリスト坂上諒の演奏動画一覧。バッハ：無伴奏チェロ組曲、グリーグ・ショスタコーヴィチのチェロソナタ、ドビュッシー、もののけ姫など。YouTubeチャンネルにて公開中。',
   openGraph: {
-    title: '坂上諒 演奏動画 | チェリスト・チェロ',
+    title: '演奏動画',
     description: 'チェリスト坂上諒の演奏動画。バッハ無伴奏、グリーグ・ショスタコーヴィチのチェロソナタなどクラシックからポップスまで。',
     images: [
       {

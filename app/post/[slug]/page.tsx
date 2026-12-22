@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return {};
   return {
     title: post.title,
-    description: post.content.slice(0, 120),
+    description: post.content.split('\n\n')[0].slice(0, 120),
     ...(post.image
       ? { openGraph: { title: post.title, siteName: '坂上諒チェロ教室', locale: 'ja_JP', type: 'article' as const, images: [{ url: encodeURI(post.image) }] } }
       : {}),

@@ -7,7 +7,7 @@ import { concerts as upcoming, getUpcoming, dateParts } from '@/lib/concerts';
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: '坂上諒 コンサート・演奏会情報',
+  title: 'コンサート情報',
   description: 'チェリスト坂上諒のコンサート・演奏会情報。名古屋・愛知県を中心にチェロリサイタル・室内楽を開催。チケット予約はLINEまたはフォームから。',
 };
 
