@@ -6,14 +6,6 @@ export const metadata: Metadata = {
   openGraph: {
     title: '演奏動画',
     description: 'チェリスト坂上諒の演奏動画。バッハ無伴奏、グリーグ・ショスタコーヴィチのチェロソナタなどクラシックからポップスまで。',
-    images: [
-      {
-        url: 'https://img.youtube.com/vi/oZ8cc51sufE/hqdefault.jpg',
-        width: 480,
-        height: 360,
-        alt: '坂上諒 チェロ バッハ無伴奏チェロ組曲',
-      },
-    ],
   },
 };
 

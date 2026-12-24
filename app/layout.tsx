@@ -40,9 +40,8 @@ export const metadata: Metadata = {
     siteName: '坂上諒チェロ教室',
     locale: 'ja_JP',
     type: 'website',
-    images: [{ url: '/images/og-default-2.jpg', width: 1200, height: 630, alt: 'チェリスト 坂上諒' }],
   },
-  twitter: { card: 'summary_large_image' },
+  twitter: { card: 'summary' },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

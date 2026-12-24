@@ -7,14 +7,6 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'プロフィール',
     description: '坂上諒（チェリスト）のプロフィール。東京藝術大学別科卒業後、イタリア留学。名古屋を拠点に活動。',
-    images: [
-      {
-        url: 'https://www.ryosakaue.com/images/sakaue-ryo-cellist-nagoya-2.jpg',
-        width: 1280,
-        height: 1793,
-        alt: '坂上諒 チェリスト',
-      },
-    ],
   },
 };
 
